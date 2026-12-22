@@ -10,7 +10,7 @@ import { EVENT_TYPE_COLORS } from '../../lib/constants';
 import type { Event } from '../../lib/supabase';
 
 function StatCard({ label, value, icon: Icon, color, onClick, sub }: {
-  label: string; value: number | string; icon: React.ComponentType<{ size?: number; style?: React.CSSProperties }>;
+  label: string; value: number | string; icon: import('lucide-react').LucideIcon;
   color: string; onClick?: () => void; sub?: string;
 }) {
   return (
