@@ -7,7 +7,7 @@ import Avatar from '../../components/Avatar';
 import StatusBadge from '../../components/StatusBadge';
 import Modal from '../../components/Modal';
 import { PageLoader } from '../../components/LoadingSpinner';
-import { Plus, Search, ArrowRight, Bell, LogIn, Loader2 } from 'lucide-react';
+import { Plus, Search, ArrowRight, Copy, LogIn, Loader2 } from 'lucide-react';
 
 function ProgressBar({ value, max }: { value: number; max: number }) {
   const pct = Math.min((value / max) * 100, 100);
@@ -46,7 +46,7 @@ export default function MatchesPage() {
   const [checkinNotes, setCheckinNotes] = useState('');
   const [checkinRating, setCheckinRating] = useState(0);
   const [loggingCheckin, setLoggingCheckin] = useState(false);
-  const [sendingReminder, setSendingReminder] = useState(false);
+
 
   const load = useCallback(async () => {
     try {
@@ -176,13 +176,15 @@ export default function MatchesPage() {
     }
   }
 
-  async function sendReminder() {
+  async function copyReminder() {
     if (!selected) return;
-    setSendingReminder(true);
     try {
-      showToast('Reminder sent! (Email integration required)', 'success');
-    } finally {
-      setSendingReminder(false);
+      await navigator.clipboard.writeText(
+        'Hi ' + selected.mentor_name + ' and ' + selected.mentee_name + ', are you set for your next WTS mentorship meeting? Please let us know if you need help scheduling or would like support from the committee.'
+      );
+      showToast('Reminder copied. Paste it into your email or chat to send.', 'success');
+    } catch {
+      showToast('Clipboard unavailable. No message was sent.', 'error');
     }
   }
 
@@ -346,12 +348,12 @@ export default function MatchesPage() {
                   <LogIn size={15} /> Log Check-In
                 </button>
                 <button
-                  onClick={sendReminder}
-                  disabled={sendingReminder}
+                  onClick={copyReminder}
+
                   className="flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-semibold border transition-colors"
-                  style={{ color: '#0a1f3c', borderColor: '#e4dfd5', background: 'white', opacity: sendingReminder ? 0.6 : 1 }}
+                  style={{ color: '#0a1f3c', borderColor: '#e4dfd5', background: 'white' }}
                 >
-                  {sendingReminder ? <Loader2 size={14} className="animate-spin" /> : <Bell size={14} />} Send Reminder
+                  <Copy size={14} /> Copy Reminder
                 </button>
               </div>
 

@@ -95,23 +95,6 @@ export default function LoginPage({ onLogin }: Props) {
           Connect with mentors, track your progress, and grow your career in the transportation industry.
         </p>
       </div>
-      <div className="flex flex-col gap-4">
-        {[
-          { name: 'Diana Reyes', title: 'Senior Transportation Engineer, Caltrans', initials: 'DR', color: '#2a7a6e' },
-          { name: 'Patricia Nguyen', title: 'Senior Planner, Fresno COG', initials: 'PN', color: '#2563a8' },
-          { name: 'Margaret Kim', title: 'Principal Engineer, Kim Engineering', initials: 'MK', color: '#1a5a8c' },
-        ].map(p => (
-          <div key={p.name} className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-full flex items-center justify-center text-white text-xs font-bold flex-shrink-0" style={{ background: p.color }}>
-              {p.initials}
-            </div>
-            <div>
-              <p className="text-white text-sm font-medium leading-none">{p.name}</p>
-              <p className="text-xs mt-0.5" style={{ color: '#7a9ab5' }}>{p.title}</p>
-            </div>
-          </div>
-        ))}
-      </div>
     </div>
   );
 
