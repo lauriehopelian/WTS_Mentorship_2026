@@ -76,7 +76,7 @@ export default function App() {
       if (event === 'SIGNED_OUT') {
         setAppUser(null);
         setLoading(false);
-      } else if (session?.user) {
+      } else if (session?.user && event !== 'USER_UPDATED') {
         loadParticipant(session.user.id);
       }
     });
