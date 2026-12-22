@@ -6,7 +6,7 @@ import { supabase } from '../lib/supabase';
 interface NavItem {
   label: string;
   path: string;
-  icon: React.ComponentType<{ size?: number }>;
+  icon: import('lucide-react').LucideIcon;
 }
 
 const adminNav: NavItem[] = [
